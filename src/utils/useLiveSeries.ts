@@ -19,7 +19,6 @@ export function useLiveSeries(
 
   useEffect(() => {
     if (!enabled) {
-      setStatus('off');
       return;
     }
 
@@ -62,5 +61,5 @@ export function useLiveSeries(
     };
   }, [url, enabled, maxPoints]);
 
-  return { points, status };
+  return { points, status: enabled ? status : 'off' };
 }

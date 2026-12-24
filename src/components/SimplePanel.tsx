@@ -39,8 +39,10 @@ export const SimplePanel: React.FC<Props> = ({ options, data, width, height, fie
   const [hoverIndex, setHoverIndex] = useState<number | undefined>(undefined);
   const [selectedTime, setSelectedTime] = useState<number | undefined>(undefined);
 
-  if (!options.enableLive && data.series.length === 0) {
-    return <PanelDataErrorView fieldConfig={fieldConfig} panelId={id} data={data} needsStringField />;
+  const queryChart = getChartSeries(data.series);
+
+  if (!options.enableLive && !queryChart) {
+    return <PanelDataErrorView fieldConfig={fieldConfig} panelId={id} data={data} />;
   }
 
   const chart: ChartSeries | undefined = options.enableLive
@@ -51,7 +53,7 @@ export const SimplePanel: React.FC<Props> = ({ options, data, width, height, fie
           values: live.points.map((p) => p.value),
         }
       : undefined
-    : getChartSeries(data.series);
+    : queryChart;
 
   const points = chart ? toPixelPoints(chart, width, height) : [];
   const anomalyFlags = chart ? detectAnomalies(chart.values, ANOMALY_WINDOW, options.anomalySigma) : [];
