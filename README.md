@@ -5,9 +5,9 @@ This project is a Grafana panel plugin showing live data and detecting statistic
 
 ## Screenshot And Demo Video
 
+Screenshot: ![Live Anomaly Detection Panel in Grafana](docs/screenshot.png)
 
-
-YouTube Link for demo video: 
+YouTube Link for demo video: https://youtu.be/N35wBIMc3fk
 
 ## Features
 
@@ -30,6 +30,8 @@ When mouse move over the line, the time and value numbers appear on the relevant
 Panel ops:
 
 AI:
+
+ In the project, instead of AI, a statistical approach is used.
 
 Websocket:
 
@@ -57,14 +59,19 @@ npm run server (Grafana, by docker)
 
 Mock WebSocket server: node mock-server/server.js
 
-Garafana adding panel: Grafana -> Dashboards -> New dashboard -> Edit panel -> Visaulization -> Live Anomaly Detection Panel
+Garafana adding panel: 
+ 
+ Grafana -> Dashboards -> New dashboard -> Edit panel -> Visaulization -> Live Anomaly Detection Panel
 
-Using features: Edit panel -> Line color / Line width / Anomaly Sentivity
+Using features:
+ 
+ Edit panel -> Line color / Line width / Anomaly Sentivity
 
 ## Tests
 
 ## Project Structure
 
+## Design
 
 
 
