@@ -163,7 +163,7 @@ ad-liveanomalydetection-panel/
 
 ### Why a panel plugin
 
-A panel plugin adds a new visualization to any dashboard and works with any data source that any Grafana supports, so the focus stays on visualization and interaction rather than data access.
+A panel plugin adds a new visualization to any dashboard and works with any data source that Grafana supports, so the focus stays on visualization and interaction rather than data access.
 
 ### Why z-score
 
